@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Message & Hearts Page</title>
+  <style>
+    /* ----- Body & Container ----- */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: radial-gradient(circle, #ffb6c1, #ff69b4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 1;
+    }
+
+    #message {
+      font-size: 24px;
+      color: white;
+      margin-bottom: 20px;
+      padding: 15px;
+    }
+
+    /* GIF with floating animation */
+    #gif {
+      display: block;
+      margin: 20px auto;
+      max-width: 250px;
+      border-radius: 15px;
+      animation: floatGif 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatGif {
+      0% {
+        transform: translateY(0px);
+      }
+      100% {
+        transform: translateY(-15px);
+      }
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      background-color: #ff1493;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff69b4;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 20px;
+      animation: floatUp 3s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(1.5);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="message">Click NEXT 💗</div>
+    <img id="gif" src="https://i.imgur.com/rYU1I5h.gif" alt="Cute GIF">
+    <button id="nextBtn">NEXT</button>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/xocv9h.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const messages = [
+        "Thank you for everything you've done for me my baby boy.",
+        "Your existence lights up my universe, thank you being mine.",
+        "I love you more than I could ever tell my kindhearted baby.",
+        "I WILL LOVE YOU TILL THE END OF TIME MY DIAA."
+      ];
+
+      let index = 0;
+      const messageBox = document.getElementById("message");
+      const button = document.getElementById("nextBtn");
+      const music = document.getElementById("bgMusic");
+      const gif = document.getElementById("gif");
+
+      button.addEventListener("click", () => {
+        if (index < messages.length) {
+          messageBox.textContent = messages[index];
+          gif.style.display = "block"; // show GIF
+          createHearts();
+
+          if (index === 0) {
+            music.currentTime = 0;
+            music.play();
+          }
+
+          index++;
+        } else {
+          messageBox.textContent = "💖 Forever 💖";
+          button.disabled = true;
+        }
+      });
+
+      function createHearts() {
+        for (let i = 0; i < 12; i++) {
+          const heart = document.createElement("div");
+          heart.className = "heart";
+          heart.innerHTML = "❤";
+          heart.style.left = Math.random() * window.innerWidth + "px";
+          heart.style.bottom = "0px";
+          heart.style.fontSize = Math.random() * 25 + 15 + "px";
+          document.body.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, 3000);
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
